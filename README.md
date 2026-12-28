@@ -60,6 +60,7 @@ marketplace fetches need no token; nothing here ever contains a secret).
 # one-time, per machine
 claude  →  /plugin marketplace add onurcelep/plasmid
 claude plugin install factory@plasmid
+claude plugin install superpowers@claude-plugins-official   # process layer
 
 # one-time, per claude.ai account — only for your process layer in cloud
 # sessions (factory installs itself there, from the stamped repo)
@@ -123,8 +124,11 @@ Action **strips that file** altogether (verified live, 2026-07-08):
 
 How the plugin gets installed in each place:
 
-- **Local session:** from the marketplace and plugin entries in the
-  repo's `.claude/settings.json`.
+- **Local session:** the repo's `.claude/settings.json` declares the
+  marketplace and enables the plugins, but since Claude Code v2.1.349 it
+  no longer downloads one that is missing on the machine. Install each once
+  per machine (`factory` in the Quick start; likewise
+  `superpowers@claude-plugins-official`), or run `/reload-plugins`.
 - **Cloud session:** by a `SessionStart` hook in that same file, which
   adds the marketplace and reinstalls `factory`. The file's own plugin
   entries install nothing there.
